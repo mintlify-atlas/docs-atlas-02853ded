@@ -1,133 +1,65 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "Hyprland Dotfiles: Fedora 43 Desktop Environment"
+description: "A complete Hyprland desktop configuration for Fedora 43 with Waybar, Kitty, Dunst, Wofi, and Wlogout — optimized for AMD hardware and developer workflows."
 ---
 
-## Setting up
+A curated set of dotfiles for a modern, tiling Wayland desktop on Fedora 43. Built around the **Hyprland** compositor with a developer-first workflow, 144Hz display support, and a cohesive visual style using the Dracula and Tokyo Night color palettes.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="house" href="/introduction">
+    Overview of the desktop environment, tools, and design decisions behind these dotfiles.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Installation" icon="download" href="/installation">
+    Install packages and deploy configs to your Fedora system in a few commands.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Keybindings" icon="keyboard" href="/guides/keybindings">
+    Full reference for all Super key shortcuts to control windows, workspaces, and apps.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Configuration" icon="sliders" href="/configuration/hyprland">
+    Deep-dive into Hyprland, Waybar, Kitty, Dunst, Wofi, and Wlogout config files.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What's included
 
-Everything you need to create world-class documentation.
+These dotfiles configure a complete Wayland desktop environment with six tightly integrated components:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={3}>
+  <Card title="Hyprland" icon="border-all">
+    Wayland compositor with tiling, animations, and per-app window rules.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Waybar" icon="chart-bar">
+    Status bar with workspace icons, CPU/RAM/temp, network, audio, and system tray.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Kitty" icon="terminal">
+    GPU-accelerated terminal with Tokyo Night theme and JetBrainsMono Nerd Font.
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Dunst" icon="bell">
+    Lightweight notification daemon with a minimal, dark style.
   </Card>
-</Columns>
+  <Card title="Wofi" icon="magnifying-glass">
+    Application launcher with custom CSS for a clean, focused UI.
+  </Card>
+  <Card title="Wlogout" icon="power-off">
+    Power menu with Dracula-themed layout for shutdown, reboot, and lock.
+  </Card>
+</CardGroup>
 
-## Make your content agent ready
+## Quick start
 
-Make your docs work for humans and AI agents alike.
+<Steps>
+  <Step title="Install required packages">
+    Run the DNF install command to get Hyprland and all companion tools on Fedora 43.
+  </Step>
+  <Step title="Clone the repository">
+    Clone the dotfiles repo to your home directory.
+  </Step>
+  <Step title="Back up and deploy">
+    Use the provided commands to back up your existing configs and copy the new ones into `~/.config`.
+  </Step>
+  <Step title="Restart Hyprland">
+    Log out and back in. Your new desktop environment is ready.
+  </Step>
+</Steps>
 
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+See the [Installation guide](/installation) for the full commands and details.

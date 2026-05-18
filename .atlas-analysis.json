@@ -1,0 +1,67 @@
+{
+  "projectType": "general",
+  "projectName": "Hyprland Dotfiles for Fedora",
+  "projectDescription": "A curated set of configuration files for a Hyprland-based desktop environment on Fedora 43, featuring Waybar, Wofi, Kitty, Dunst, and Wlogout with a Dracula/Tokyo Night aesthetic.",
+  "theme": "aspen",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "installation"]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/hyprland",
+              "configuration/waybar",
+              "configuration/kitty",
+              "configuration/dunst",
+              "configuration/wofi",
+              "configuration/wlogout"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/keybindings",
+              "guides/screenshots",
+              "guides/theming"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Hyprland compositor with custom animations and tiling layouts",
+    "Waybar status bar with workspace icons, CPU/memory/temp monitoring, and app icons",
+    "Kitty terminal with Tokyo Night theme and JetBrainsMono Nerd Font",
+    "Dunst notification daemon with minimal style",
+    "Wofi application launcher",
+    "Wlogout power menu with Dracula theme",
+    "Custom shell scripts for system monitoring and update checks",
+    "144Hz display configuration for AMD hardware"
+  ],
+  "publicApiSurface": [
+    "hypr/hyprland.conf",
+    "hypr/hyprpaper.conf",
+    "hypr/hyprlock.conf",
+    "hypr/scripts/check_updates.sh",
+    "waybar/config",
+    "waybar/style.css",
+    "waybar/scripts/temp.sh",
+    "waybar/scripts/workspaces.sh",
+    "kitty/kitty.conf",
+    "dunst/dunstrc",
+    "wofi/config",
+    "wofi/style.css",
+    "wlogout/layout",
+    "wlogout/style.css"
+  ]
+}

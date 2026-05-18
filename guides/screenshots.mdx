@@ -1,0 +1,76 @@
+---
+title: "Taking Screenshots with Grim and Swappy"
+description: "Capture full-screen or region screenshots on Hyprland using grim and swappy, with built-in keybindings and a save directory setup guide."
+---
+
+This setup uses **grim** to capture pixels from the Wayland compositor and pipes the result directly into **swappy**, an annotation tool that lets you draw, add text, and save the final image. No intermediary files are written to disk until you explicitly save from swappy.
+
+## Required packages
+
+Both tools are included in the main installation command from the README:
+
+```bash
+sudo dnf install grim swappy
+```
+
+`slurp` is also required for region selection — it provides the interactive crosshair cursor that lets you draw a capture rectangle.
+
+## Keybindings
+
+The bindings are defined in `hypr/hyprland.conf`:
+
+```text
+bind = , Print, exec, grim -g "$(slurp)" - | swappy -f -
+bind = SHIFT, Print, exec, grim - | swappy -f -
+```
+
+| Shortcut | Action |
+|---|---|
+| Print | Draw a region with your cursor, then open it in swappy |
+| Shift + Print | Capture the entire screen and open it in swappy |
+
+## Set up the screenshot directory
+
+Swappy needs a directory to exist before it can save files. Create one (or both) of the following depending on your system locale:
+
+```bash
+mkdir -p ~/Imágenes/Screenshots
+mkdir -p ~/Pictures/Screenshots
+```
+
+The Spanish path (`~/Imágenes/Screenshots`) is the default for Spanish-locale Fedora installs; the English path (`~/Pictures/Screenshots`) is for English locales. You only need to create the one that matches your home folder layout.
+
+## How it works
+
+**Region screenshot** (`Print`):
+
+```bash
+grim -g "$(slurp)" - | swappy -f -
+```
+
+1. `slurp` launches an interactive selection overlay — click and drag to define the region.
+2. `grim -g "$(slurp)"` captures only that region and writes raw image data to stdout (`-`).
+3. `swappy -f -` reads from stdin (`-f -`) and opens the annotation window.
+
+**Full-screen screenshot** (`Shift + Print`):
+
+```bash
+grim - | swappy -f -
+```
+
+1. `grim -` captures the entire screen and writes to stdout.
+2. `swappy -f -` receives it and opens the annotation window.
+
+<Note>
+  Swappy opens an editor window after every capture. You can draw shapes, add text labels, highlight areas, or just press **Save** to write the image to disk as-is.
+</Note>
+
+<Tip>
+  You can change the default save directory by editing `~/.config/swappy/config`. Set `save_dir` to any path you prefer, for example:
+
+  ```text
+  [Default]
+  save_dir=$HOME/Pictures/Screenshots
+  save_filename_format=swappy-%Y%m%d-%H%M%S.png
+  ```
+</Tip>

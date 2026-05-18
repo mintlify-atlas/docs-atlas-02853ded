@@ -1,0 +1,58 @@
+---
+title: "Hyprland Dotfiles: AMD-Optimized Fedora Desktop"
+description: "These dotfiles set up a full Hyprland Wayland desktop on Fedora 43 with Waybar, Kitty, Dunst, Wofi, and Wlogout for developer workflows."
+---
+
+These dotfiles configure a complete Hyprland Wayland compositor environment on Fedora 43, tuned for AMD hardware and optimized for software development workflows. If you want a tiling window manager setup with a curated set of tools — status bar, terminal, notifications, launcher, and power menu — all wired together under the Dracula color theme, this is a ready-to-deploy starting point.
+
+## System specs
+
+The configuration targets the following hardware. If your setup differs, see the [installation guide](/installation) for notes on adjusting the monitor line and display output.
+
+| Component | Spec                        |
+| --------- | --------------------------- |
+| CPU       | AMD Ryzen 5 2400G           |
+| GPU       | AMD Radeon RX 580 (8 GB)    |
+| RAM       | 16 GB DDR4                  |
+| Display   | 1920x1080 @ 144 Hz on DP-1  |
+
+## Software suite
+
+<CardGroup cols={2}>
+  <Card title="Hyprland" icon="window">
+    Dynamic tiling Wayland compositor. Handles window layout, animations, workspace management, and keybindings.
+  </Card>
+  <Card title="Waybar" icon="chart-bar">
+    Highly customizable status bar with active application icons, configured via JSONC and custom CSS.
+  </Card>
+  <Card title="Kitty" icon="terminal">
+    GPU-accelerated terminal emulator. Configured with JetBrainsMono Nerd Font for icon and ligature support.
+  </Card>
+  <Card title="Dunst" icon="bell">
+    Lightweight notification daemon with a minimal style. Replaces the desktop environment notification service.
+  </Card>
+  <Card title="Wofi" icon="search">
+    Wayland-native application launcher. Invoked with `Super + Space` to open the drun menu.
+  </Card>
+  <Card title="Wlogout" icon="power-off">
+    Power menu overlay with a custom Dracula theme. Triggered via the Waybar power button for logout, reboot, and shutdown actions.
+  </Card>
+</CardGroup>
+
+## Repository structure
+
+The repository is organized so each tool owns its own directory under `~/.config/`. After deployment, the layout looks like this:
+
+```text
+.
+├── hypr/           # Hyprland config (monitors, keybinds, window rules)
+├── waybar/         # Status bar CSS and JSONC configuration
+├── kitty/          # Terminal keybindings and font settings
+├── dunst/          # dunstrc for notification styling
+├── wofi/           # Launcher stylesheet
+└── wlogout/        # Power menu layout and CSS
+```
+
+<Note>
+  The `xwaylandvideobridge` package is included in the DNF install command. It enables screen capture of Wayland windows in XWayland-based applications such as Discord and OBS Studio, which otherwise cannot see Wayland surfaces directly.
+</Note>
